@@ -7,8 +7,5 @@ app.get('/', (req, res) => {
   res.send('Hello, TypeScript and Docker!');
 });
 
-console.log("POSTGRES_PASSWORD:", process.env["POSTGRES_PASSWORD"])
-console.log("TEST:", process.env["TEST"])
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-});
