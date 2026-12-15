@@ -1,0 +1,8 @@
+# Loaded automatically by `docker compose up` (dev).
+# Release: docker compose -f compose.yml up -d --build
+services:
+  api:
+    build:
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./api:/api

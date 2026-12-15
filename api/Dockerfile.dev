@@ -1,0 +1,6 @@
+# Dev: ./api is bind-mounted by compose.override.yml, node_modules included,
+# so deps are installed at start into the host folder (editor IntelliSense uses them).
+FROM node:26-alpine
+WORKDIR /api
+EXPOSE 3000
+CMD ["sh", "-c", "npm install && exec npm run dev"]
