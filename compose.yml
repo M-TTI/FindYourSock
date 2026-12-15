@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres
+    container_name: sock_db
+    ports:
+      - 5432:5432
+    shm_size: 128mb
+    env_file: .env
+    networks:
+      - sock
+    restart: always
+
+  # adminer:
+  #   image: adminer
+  #   restart: always
+  #   ports:
+  #     - 8080:8080
+
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./infra/caddy/conf:/etc/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - sock
+  
+  api:
+    init: true
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - sock
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  sock:
+    driver: bridge

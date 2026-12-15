@@ -1,0 +1,6 @@
+.env*
+!.env.example
+
+# IDE folders
+.vscode-test
+.idea
