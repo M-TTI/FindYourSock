@@ -3,4 +3,5 @@ import { TypeormListingEntity } from '@/infrastructure/typeorm/entities/TypeormL
 export interface IListingRepository {
     create(listing: TypeormListingEntity): Promise<TypeormListingEntity>
     findById(id: number): Promise<TypeormListingEntity|null>
+    findAll(): Promise<TypeormListingEntity[]>
 }
