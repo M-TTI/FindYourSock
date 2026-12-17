@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import express from 'express';
-import {User} from "./entities/User.js";
-import {AppDataSource} from "./infrastructure/database/datasource.js";
+import { User } from '@/entities/User.js';
+import { AppDataSource } from '@/infrastructure/typeorm/datasource.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.send({ message: "Hello World!" });
+  res.send({ message: 'Hello World!' });
 });
 
 app.post('/users', async (req, res) => {

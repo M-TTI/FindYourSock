@@ -1,21 +1,9 @@
-import {Column, Entity, ManyToOne, PrimaryGeneratedColumn} from "typeorm";
-import {BaseEntity} from "./BaseEntity.js";
-import {User} from "./User.js";
+import { Entity, User } from '.';
 
-@Entity("listing")
-export class Listing extends BaseEntity {
-    @PrimaryGeneratedColumn()
+export class Listing extends Entity {
     id!: number;
-
-    @Column("varchar", { length: 255 })
     title!: string;
-
-    @Column("text", { nullable: true })
-    description!: string;
-
-    @Column("float")
+    description!: string|null;
     price!: number;
-
-    @ManyToOne(() => User, (user) => user.listings)
     user!: User;
 }

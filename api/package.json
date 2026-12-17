@@ -12,7 +12,6 @@
   },
   "license": "MIT",
   "author": "",
-  "type": "module",
   "main": "./dist/index.js",
   "scripts": {
     "build": "tsc",
@@ -32,6 +31,7 @@
     "express": "^5.3.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^1.1.4"
+    "typeorm": "^1.1.4",
+    "zod": "^4.6.7"
   }
 }
