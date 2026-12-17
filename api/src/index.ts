@@ -14,7 +14,7 @@ app.get('/', (req, res) => {
 
 app.post('/users', async (req, res) => {
   try {
-    const user = new User(0, req.body.username);
+    const user = new User({username: req.body.username});
 
     await AppDataSource.getRepository(User).save(user)
 
