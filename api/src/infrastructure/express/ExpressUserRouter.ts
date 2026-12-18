@@ -1,6 +1,6 @@
 import type { Express, Request, Response } from "express";
 import { UserController } from "@/controllers/UserController";
-import { UserRepository } from "../typeorm/repositories/UserRepository";
+import { UserRepository } from "@orm/repositories/UserRepository";
 import { UserValidator } from "../validation/UserValidator";
 
 export class ExpressUserRouter {
@@ -9,7 +9,7 @@ export class ExpressUserRouter {
     constructor(
         protected app: Express,
     ) {
-        this.userController = new UserController(new UserRepository, new UserValidator);
+        this.userController = new UserController(new UserRepository(), new UserValidator());
     }
 
     registerRoutes() {

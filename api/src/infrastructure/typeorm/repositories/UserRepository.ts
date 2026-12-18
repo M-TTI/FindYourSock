@@ -1,6 +1,6 @@
 import type { Repository } from 'typeorm';
 import type {IUserRepository} from '@/interfaces/repositories/IUserRepository.js';
-import { AppDataSource } from '@/datasource.js';
+import { AppDataSource } from '@orm/datasource.js';
 import { TypeormUserEntity } from '@/entities/TypeormUserEntity.js';
 
 export class UserRepository implements IUserRepository {
